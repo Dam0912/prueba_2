@@ -1,0 +1,1773 @@
+:root {
+  --ink: #152224;
+  --muted: #5f6b73;
+  --line: #dfe5e8;
+  --surface: #ffffff;
+  --surface-soft: #f4f7f8;
+  --teal: #0f766e;
+  --coral: #ef6351;
+  --mustard: #f2b84b;
+  --blue: #315cfd;
+  --shadow: 0 16px 40px rgba(21, 34, 36, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  counter-reset: cart-count cart-total cart-discount cart-final;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.state-control {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#cart-playera:checked {
+  counter-increment: cart-count 1 cart-total 349 cart-final 349;
+}
+
+#cart-chamarra:checked {
+  counter-increment: cart-count 1 cart-total 899 cart-final 899;
+}
+
+#cart-jeans:checked {
+  counter-increment: cart-count 1 cart-total 699 cart-final 699;
+}
+
+#cart-vestido:checked {
+  counter-increment: cart-count 1 cart-total 749 cart-final 749;
+}
+
+#cart-sudadera:checked {
+  counter-increment: cart-count 1 cart-total 579 cart-final 579;
+}
+
+#cart-tenis:checked {
+  counter-increment: cart-count 1 cart-total 829 cart-final 829;
+}
+
+#cart-blusa-lino:checked {
+  counter-increment: cart-count 1 cart-total 429 cart-discount 40 cart-final 389;
+}
+
+#cart-blusa-oliva:checked {
+  counter-increment: cart-count 1 cart-total 459 cart-final 459;
+}
+
+#cart-jeans-wide:checked {
+  counter-increment: cart-count 1 cart-total 729 cart-final 729;
+}
+
+#cart-falda-denim:checked {
+  counter-increment: cart-count 1 cart-total 649 cart-discount 50 cart-final 599;
+}
+
+#cart-abrigo-puffer:checked {
+  counter-increment: cart-count 1 cart-total 1099 cart-final 1099;
+}
+
+#cart-vestido-midi:checked {
+  counter-increment: cart-count 1 cart-total 799 cart-final 799;
+}
+
+#cart-vestido-noche:checked {
+  counter-increment: cart-count 1 cart-total 949 cart-final 949;
+}
+
+#cart-bolso-mini:checked {
+  counter-increment: cart-count 1 cart-total 699 cart-final 699;
+}
+
+#cart-gafas-sol:checked {
+  counter-increment: cart-count 1 cart-total 299 cart-final 299;
+}
+
+#cart-sudadera:checked ~ main select[name="sudadera-nube-color"]:has(option:nth-child(4):checked) {
+  counter-increment: cart-discount 35 cart-final -35;
+}
+
+#cart-tenis:checked ~ main select[name="tenis-ruta-talla"]:has(option:nth-child(5):checked) {
+  counter-increment: cart-discount 50 cart-final -50;
+}
+
+#cart-jeans-wide:checked ~ main select[name="jeans-wide-leg-color"]:has(option:nth-child(4):checked) {
+  counter-increment: cart-discount 40 cart-final -40;
+}
+
+#cart-abrigo-puffer:checked ~ main select[name="puffer-urbano-talla"]:has(option:nth-child(5):checked) {
+  counter-increment: cart-discount 60 cart-final -60;
+}
+
+#cart-vestido-noche:checked ~ main select[name="vestido-noche-color"]:has(option:nth-child(3):checked) {
+  counter-increment: cart-discount 80 cart-final -80;
+}
+
+#cart-bolso-mini:checked ~ main select[name="bolso-mini-color"]:has(option:nth-child(4):checked) {
+  counter-increment: cart-discount 35 cart-final -35;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 300;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.nav {
+  width: min(1180px, calc(100% - 2rem));
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.menu-toggle {
+  display: none;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0.45rem 0.8rem;
+}
+
+.menu-toggle:hover,
+#menu-control:checked ~ .site-header .menu-toggle {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+#menu-control:focus-visible ~ .site-header .menu-toggle,
+#cart-playera:focus-visible ~ main label[for="cart-playera"],
+#cart-chamarra:focus-visible ~ main label[for="cart-chamarra"],
+#cart-jeans:focus-visible ~ main label[for="cart-jeans"],
+#cart-vestido:focus-visible ~ main label[for="cart-vestido"],
+#cart-sudadera:focus-visible ~ main label[for="cart-sudadera"],
+#cart-tenis:focus-visible ~ main label[for="cart-tenis"],
+#cart-blusa-lino:focus-visible ~ main label[for="cart-blusa-lino"],
+#cart-blusa-oliva:focus-visible ~ main label[for="cart-blusa-oliva"],
+#cart-jeans-wide:focus-visible ~ main label[for="cart-jeans-wide"],
+#cart-falda-denim:focus-visible ~ main label[for="cart-falda-denim"],
+#cart-abrigo-puffer:focus-visible ~ main label[for="cart-abrigo-puffer"],
+#cart-vestido-midi:focus-visible ~ main label[for="cart-vestido-midi"],
+#cart-vestido-noche:focus-visible ~ main label[for="cart-vestido-noche"],
+#cart-bolso-mini:focus-visible ~ main label[for="cart-bolso-mini"],
+#cart-gafas-sol:focus-visible ~ main label[for="cart-gafas-sol"] {
+  outline: 3px solid rgba(242, 184, 75, 0.75);
+  outline-offset: 3px;
+}
+
+#order-playera:focus-visible ~ main label[for="order-playera"],
+#order-chamarra:focus-visible ~ main label[for="order-chamarra"],
+#order-jeans:focus-visible ~ main label[for="order-jeans"],
+#order-vestido:focus-visible ~ main label[for="order-vestido"],
+#order-sudadera:focus-visible ~ main label[for="order-sudadera"],
+#order-tenis:focus-visible ~ main label[for="order-tenis"],
+#order-blusa-lino:focus-visible ~ main label[for="order-blusa-lino"],
+#order-blusa-oliva:focus-visible ~ main label[for="order-blusa-oliva"],
+#order-jeans-wide:focus-visible ~ main label[for="order-jeans-wide"],
+#order-falda-denim:focus-visible ~ main label[for="order-falda-denim"],
+#order-abrigo-puffer:focus-visible ~ main label[for="order-abrigo-puffer"],
+#order-vestido-midi:focus-visible ~ main label[for="order-vestido-midi"],
+#order-vestido-noche:focus-visible ~ main label[for="order-vestido-noche"],
+#order-bolso-mini:focus-visible ~ main label[for="order-bolso-mini"],
+#order-gafas-sol:focus-visible ~ main label[for="order-gafas-sol"] {
+  outline: 3px solid rgba(242, 184, 75, 0.75);
+  outline-offset: 3px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.cart-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cart-link span {
+  min-width: 1.65rem;
+  min-height: 1.65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--coral);
+  color: #fff;
+}
+
+.cart-count::before {
+  content: counter(cart-count);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 620px;
+  max-height: calc(100svh - 92px);
+  min-height: 440px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7, 18, 20, 0.82), rgba(7, 18, 20, 0.5), rgba(7, 18, 20, 0.16));
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("assets/hero-fashion.png");
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.hero-content {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: var(--mustard);
+}
+
+.hero h1 {
+  max-width: 9ch;
+  margin: 0;
+  font-size: 4.8rem;
+  line-height: 0.95;
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 640px;
+  margin: 1.2rem 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+}
+
+.hero-actions,
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.button,
+.filter-button,
+.order-button,
+.add-to-cart {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+}
+
+.button:hover,
+.button:focus,
+.order-button:hover,
+.order-button:focus,
+.add-to-cart:hover,
+.add-to-cart:focus {
+  background: #0b5f59;
+}
+
+.button-light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.button-light:hover,
+.button-light:focus {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+.button-muted {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.button-muted:hover,
+.button-muted:focus {
+  background: #e8eef1;
+}
+
+.benefits {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.benefits ul {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  list-style: none;
+}
+
+.benefits li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0;
+}
+
+.benefits span {
+  color: var(--muted);
+}
+
+.section {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.section-heading h2,
+.style-band h2,
+.media-copy h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.section-heading p:not(.eyebrow),
+.media-copy p:not(.eyebrow) {
+  color: var(--muted);
+  margin: 0.8rem 0 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.filter-button {
+  min-width: 92px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.filter-button:hover {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+#filter-todo:checked ~ .filters label[for="filter-todo"],
+#filter-tops:checked ~ .filters label[for="filter-tops"],
+#filter-denim:checked ~ .filters label[for="filter-denim"],
+#filter-exterior:checked ~ .filters label[for="filter-exterior"],
+#filter-vestidos:checked ~ .filters label[for="filter-vestidos"],
+#filter-accesorios:checked ~ .filters label[for="filter-accesorios"],
+#filter-todo:focus-visible ~ .filters label[for="filter-todo"],
+#filter-tops:focus-visible ~ .filters label[for="filter-tops"],
+#filter-denim:focus-visible ~ .filters label[for="filter-denim"],
+#filter-exterior:focus-visible ~ .filters label[for="filter-exterior"],
+#filter-vestidos:focus-visible ~ .filters label[for="filter-vestidos"],
+#filter-accesorios:focus-visible ~ .filters label[for="filter-accesorios"] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
+#filter-tops:checked ~ .product-grid .product-card:not([data-category="tops"]),
+#filter-denim:checked ~ .product-grid .product-card:not([data-category="denim"]),
+#filter-exterior:checked ~ .product-grid .product-card:not([data-category="exterior"]),
+#filter-vestidos:checked ~ .product-grid .product-card:not([data-category="vestidos"]),
+#filter-accesorios:checked ~ .product-grid .product-card:not([data-category="accesorios"]) {
+  display: none;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(21, 34, 36, 0.08);
+  overflow: hidden;
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+.product-card figure {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.04);
+}
+
+.product-info {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.product-meta {
+  margin: 0;
+  color: var(--coral);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.product-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.product-info p:not(.product-meta) {
+  margin: 0;
+  color: var(--muted);
+}
+
+.size-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.size-list li {
+  min-width: 34px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.product-choice {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 0.85rem;
+}
+
+.product-choice label {
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+.product-choice select {
+  min-height: 40px;
+  padding: 0.55rem 0.65rem;
+}
+
+.discount-note {
+  margin: 0;
+  border: 1px solid rgba(15, 127, 116, 0.22);
+  border-radius: 8px;
+  background: #ecf9f6;
+  color: var(--teal-dark);
+  font-size: 0.84rem;
+  font-weight: 900;
+  padding: 0.55rem 0.7rem;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: auto;
+}
+
+.order-button,
+.add-to-cart {
+  min-width: 96px;
+  padding: 0.6rem 0.8rem;
+}
+
+.order-button {
+  background: var(--teal);
+}
+
+.add-to-cart {
+  display: none;
+  background: var(--ink);
+}
+
+.added-label-text {
+  display: none;
+}
+
+#cart-playera:checked ~ main label[for="cart-playera"],
+#cart-chamarra:checked ~ main label[for="cart-chamarra"],
+#cart-jeans:checked ~ main label[for="cart-jeans"],
+#cart-vestido:checked ~ main label[for="cart-vestido"],
+#cart-sudadera:checked ~ main label[for="cart-sudadera"],
+#cart-tenis:checked ~ main label[for="cart-tenis"],
+#cart-blusa-lino:checked ~ main label[for="cart-blusa-lino"],
+#cart-blusa-oliva:checked ~ main label[for="cart-blusa-oliva"],
+#cart-jeans-wide:checked ~ main label[for="cart-jeans-wide"],
+#cart-falda-denim:checked ~ main label[for="cart-falda-denim"],
+#cart-abrigo-puffer:checked ~ main label[for="cart-abrigo-puffer"],
+#cart-vestido-midi:checked ~ main label[for="cart-vestido-midi"],
+#cart-vestido-noche:checked ~ main label[for="cart-vestido-noche"],
+#cart-bolso-mini:checked ~ main label[for="cart-bolso-mini"],
+#cart-gafas-sol:checked ~ main label[for="cart-gafas-sol"] {
+  display: inline-flex;
+  background: var(--coral);
+}
+
+#order-playera:checked ~ main label[for="order-playera"],
+#order-chamarra:checked ~ main label[for="order-chamarra"],
+#order-jeans:checked ~ main label[for="order-jeans"],
+#order-vestido:checked ~ main label[for="order-vestido"],
+#order-sudadera:checked ~ main label[for="order-sudadera"],
+#order-tenis:checked ~ main label[for="order-tenis"],
+#order-blusa-lino:checked ~ main label[for="order-blusa-lino"],
+#order-blusa-oliva:checked ~ main label[for="order-blusa-oliva"],
+#order-jeans-wide:checked ~ main label[for="order-jeans-wide"],
+#order-falda-denim:checked ~ main label[for="order-falda-denim"],
+#order-abrigo-puffer:checked ~ main label[for="order-abrigo-puffer"],
+#order-vestido-midi:checked ~ main label[for="order-vestido-midi"],
+#order-vestido-noche:checked ~ main label[for="order-vestido-noche"],
+#order-bolso-mini:checked ~ main label[for="order-bolso-mini"],
+#order-gafas-sol:checked ~ main label[for="order-gafas-sol"] {
+  background: #0b5f59;
+}
+
+#cart-playera:checked ~ main label[for="order-playera"],
+#cart-chamarra:checked ~ main label[for="order-chamarra"],
+#cart-jeans:checked ~ main label[for="order-jeans"],
+#cart-vestido:checked ~ main label[for="order-vestido"],
+#cart-sudadera:checked ~ main label[for="order-sudadera"],
+#cart-tenis:checked ~ main label[for="order-tenis"],
+#cart-blusa-lino:checked ~ main label[for="order-blusa-lino"],
+#cart-blusa-oliva:checked ~ main label[for="order-blusa-oliva"],
+#cart-jeans-wide:checked ~ main label[for="order-jeans-wide"],
+#cart-falda-denim:checked ~ main label[for="order-falda-denim"],
+#cart-abrigo-puffer:checked ~ main label[for="order-abrigo-puffer"],
+#cart-vestido-midi:checked ~ main label[for="order-vestido-midi"],
+#cart-vestido-noche:checked ~ main label[for="order-vestido-noche"],
+#cart-bolso-mini:checked ~ main label[for="order-bolso-mini"],
+#cart-gafas-sol:checked ~ main label[for="order-gafas-sol"] {
+  display: none;
+}
+
+#cart-playera:checked ~ main .product-card-playera,
+#cart-chamarra:checked ~ main .product-card-chamarra,
+#cart-jeans:checked ~ main .product-card-jeans,
+#cart-vestido:checked ~ main .product-card-vestido,
+#cart-sudadera:checked ~ main .product-card-sudadera,
+#cart-tenis:checked ~ main .product-card-tenis,
+#cart-blusa-lino:checked ~ main .product-card-blusa-lino,
+#cart-blusa-oliva:checked ~ main .product-card-blusa-oliva,
+#cart-jeans-wide:checked ~ main .product-card-jeans-wide,
+#cart-falda-denim:checked ~ main .product-card-falda-denim,
+#cart-abrigo-puffer:checked ~ main .product-card-abrigo-puffer,
+#cart-vestido-midi:checked ~ main .product-card-vestido-midi,
+#cart-vestido-noche:checked ~ main .product-card-vestido-noche,
+#cart-bolso-mini:checked ~ main .product-card-bolso-mini,
+#cart-gafas-sol:checked ~ main .product-card-gafas-sol {
+  border-color: var(--teal);
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.18);
+}
+
+#order-playera:checked ~ main .product-card-playera .product-choice,
+#order-chamarra:checked ~ main .product-card-chamarra .product-choice,
+#order-jeans:checked ~ main .product-card-jeans .product-choice,
+#order-vestido:checked ~ main .product-card-vestido .product-choice,
+#order-sudadera:checked ~ main .product-card-sudadera .product-choice,
+#order-tenis:checked ~ main .product-card-tenis .product-choice,
+#order-blusa-lino:checked ~ main .product-card-blusa-lino .product-choice,
+#order-blusa-oliva:checked ~ main .product-card-blusa-oliva .product-choice,
+#order-jeans-wide:checked ~ main .product-card-jeans-wide .product-choice,
+#order-falda-denim:checked ~ main .product-card-falda-denim .product-choice,
+#order-abrigo-puffer:checked ~ main .product-card-abrigo-puffer .product-choice,
+#order-vestido-midi:checked ~ main .product-card-vestido-midi .product-choice,
+#order-vestido-noche:checked ~ main .product-card-vestido-noche .product-choice,
+#order-bolso-mini:checked ~ main .product-card-bolso-mini .product-choice,
+#order-gafas-sol:checked ~ main .product-card-gafas-sol .product-choice,
+#cart-playera:checked ~ main .product-card-playera .product-choice,
+#cart-chamarra:checked ~ main .product-card-chamarra .product-choice,
+#cart-jeans:checked ~ main .product-card-jeans .product-choice,
+#cart-vestido:checked ~ main .product-card-vestido .product-choice,
+#cart-sudadera:checked ~ main .product-card-sudadera .product-choice,
+#cart-tenis:checked ~ main .product-card-tenis .product-choice,
+#cart-blusa-lino:checked ~ main .product-card-blusa-lino .product-choice,
+#cart-blusa-oliva:checked ~ main .product-card-blusa-oliva .product-choice,
+#cart-jeans-wide:checked ~ main .product-card-jeans-wide .product-choice,
+#cart-falda-denim:checked ~ main .product-card-falda-denim .product-choice,
+#cart-abrigo-puffer:checked ~ main .product-card-abrigo-puffer .product-choice,
+#cart-vestido-midi:checked ~ main .product-card-vestido-midi .product-choice,
+#cart-vestido-noche:checked ~ main .product-card-vestido-noche .product-choice,
+#cart-bolso-mini:checked ~ main .product-card-bolso-mini .product-choice,
+#cart-gafas-sol:checked ~ main .product-card-gafas-sol .product-choice {
+  display: grid;
+}
+
+#order-playera:checked ~ main .product-card-playera:has(select[name="blusa-essential-talla"] option:nth-child(n+2):checked):has(select[name="blusa-essential-color"] option:nth-child(n+2):checked) label[for="cart-playera"],
+#order-chamarra:checked ~ main .product-card-chamarra:has(select[name="chamarra-weekend-talla"] option:nth-child(n+2):checked):has(select[name="chamarra-weekend-color"] option:nth-child(n+2):checked) label[for="cart-chamarra"],
+#order-jeans:checked ~ main .product-card-jeans:has(select[name="jeans-mom-fit-talla"] option:nth-child(n+2):checked):has(select[name="jeans-mom-fit-color"] option:nth-child(n+2):checked) label[for="cart-jeans"],
+#order-vestido:checked ~ main .product-card-vestido:has(select[name="vestido-sol-talla"] option:nth-child(n+2):checked):has(select[name="vestido-sol-color"] option:nth-child(n+2):checked) label[for="cart-vestido"],
+#order-sudadera:checked ~ main .product-card-sudadera:has(select[name="sudadera-nube-talla"] option:nth-child(n+2):checked):has(select[name="sudadera-nube-color"] option:nth-child(n+2):checked) label[for="cart-sudadera"],
+#order-tenis:checked ~ main .product-card-tenis:has(select[name="tenis-ruta-talla"] option:nth-child(n+2):checked):has(select[name="tenis-ruta-color"] option:nth-child(n+2):checked) label[for="cart-tenis"],
+#order-blusa-lino:checked ~ main .product-card-blusa-lino:has(select[name="blusa-lino-talla"] option:nth-child(n+2):checked):has(select[name="blusa-lino-color"] option:nth-child(n+2):checked) label[for="cart-blusa-lino"],
+#order-blusa-oliva:checked ~ main .product-card-blusa-oliva:has(select[name="blusa-oliva-talla"] option:nth-child(n+2):checked):has(select[name="blusa-oliva-color"] option:nth-child(n+2):checked) label[for="cart-blusa-oliva"],
+#order-jeans-wide:checked ~ main .product-card-jeans-wide:has(select[name="jeans-wide-leg-talla"] option:nth-child(n+2):checked):has(select[name="jeans-wide-leg-color"] option:nth-child(n+2):checked) label[for="cart-jeans-wide"],
+#order-falda-denim:checked ~ main .product-card-falda-denim:has(select[name="falda-denim-talla"] option:nth-child(n+2):checked):has(select[name="falda-denim-color"] option:nth-child(n+2):checked) label[for="cart-falda-denim"],
+#order-abrigo-puffer:checked ~ main .product-card-abrigo-puffer:has(select[name="puffer-urbano-talla"] option:nth-child(n+2):checked):has(select[name="puffer-urbano-color"] option:nth-child(n+2):checked) label[for="cart-abrigo-puffer"],
+#order-vestido-midi:checked ~ main .product-card-vestido-midi:has(select[name="vestido-midi-talla"] option:nth-child(n+2):checked):has(select[name="vestido-midi-color"] option:nth-child(n+2):checked) label[for="cart-vestido-midi"],
+#order-vestido-noche:checked ~ main .product-card-vestido-noche:has(select[name="vestido-noche-talla"] option:nth-child(n+2):checked):has(select[name="vestido-noche-color"] option:nth-child(n+2):checked) label[for="cart-vestido-noche"],
+#order-bolso-mini:checked ~ main .product-card-bolso-mini:has(select[name="bolso-mini-talla"] option:nth-child(n+2):checked):has(select[name="bolso-mini-color"] option:nth-child(n+2):checked) label[for="cart-bolso-mini"],
+#order-gafas-sol:checked ~ main .product-card-gafas-sol:has(select[name="gafas-sol-talla"] option:nth-child(n+2):checked):has(select[name="gafas-sol-color"] option:nth-child(n+2):checked) label[for="cart-gafas-sol"] {
+  display: inline-flex;
+}
+
+#cart-playera:checked ~ main label[for="cart-playera"] .add-label-text,
+#cart-chamarra:checked ~ main label[for="cart-chamarra"] .add-label-text,
+#cart-jeans:checked ~ main label[for="cart-jeans"] .add-label-text,
+#cart-vestido:checked ~ main label[for="cart-vestido"] .add-label-text,
+#cart-sudadera:checked ~ main label[for="cart-sudadera"] .add-label-text,
+#cart-tenis:checked ~ main label[for="cart-tenis"] .add-label-text,
+#cart-blusa-lino:checked ~ main label[for="cart-blusa-lino"] .add-label-text,
+#cart-blusa-oliva:checked ~ main label[for="cart-blusa-oliva"] .add-label-text,
+#cart-jeans-wide:checked ~ main label[for="cart-jeans-wide"] .add-label-text,
+#cart-falda-denim:checked ~ main label[for="cart-falda-denim"] .add-label-text,
+#cart-abrigo-puffer:checked ~ main label[for="cart-abrigo-puffer"] .add-label-text,
+#cart-vestido-midi:checked ~ main label[for="cart-vestido-midi"] .add-label-text,
+#cart-vestido-noche:checked ~ main label[for="cart-vestido-noche"] .add-label-text,
+#cart-bolso-mini:checked ~ main label[for="cart-bolso-mini"] .add-label-text,
+#cart-gafas-sol:checked ~ main label[for="cart-gafas-sol"] .add-label-text {
+  display: none;
+}
+
+#cart-playera:checked ~ main label[for="cart-playera"] .added-label-text,
+#cart-chamarra:checked ~ main label[for="cart-chamarra"] .added-label-text,
+#cart-jeans:checked ~ main label[for="cart-jeans"] .added-label-text,
+#cart-vestido:checked ~ main label[for="cart-vestido"] .added-label-text,
+#cart-sudadera:checked ~ main label[for="cart-sudadera"] .added-label-text,
+#cart-tenis:checked ~ main label[for="cart-tenis"] .added-label-text,
+#cart-blusa-lino:checked ~ main label[for="cart-blusa-lino"] .added-label-text,
+#cart-blusa-oliva:checked ~ main label[for="cart-blusa-oliva"] .added-label-text,
+#cart-jeans-wide:checked ~ main label[for="cart-jeans-wide"] .added-label-text,
+#cart-falda-denim:checked ~ main label[for="cart-falda-denim"] .added-label-text,
+#cart-abrigo-puffer:checked ~ main label[for="cart-abrigo-puffer"] .added-label-text,
+#cart-vestido-midi:checked ~ main label[for="cart-vestido-midi"] .added-label-text,
+#cart-vestido-noche:checked ~ main label[for="cart-vestido-noche"] .added-label-text,
+#cart-bolso-mini:checked ~ main label[for="cart-bolso-mini"] .added-label-text,
+#cart-gafas-sol:checked ~ main label[for="cart-gafas-sol"] .added-label-text {
+  display: inline;
+}
+
+.style-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+  gap: 2rem;
+  align-items: center;
+  padding: 4rem max(1rem, calc((100% - 1180px) / 2));
+  background: #12272b;
+  color: #fff;
+}
+
+.style-band .eyebrow {
+  color: var(--mustard);
+}
+
+.style-band h2 {
+  color: #fff;
+}
+
+.steps {
+  margin: 1.2rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.steps li {
+  margin: 0.45rem 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.color-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.color-board span {
+  min-height: 110px;
+  display: flex;
+  align-items: end;
+  border-radius: 8px;
+  background: var(--swatch);
+  color: #fff;
+  font-weight: 900;
+  padding: 0.9rem;
+  box-shadow: inset 0 -50px 50px rgba(0, 0, 0, 0.18);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.size-section {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.size-section .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+  gap: 0.35rem 1.5rem;
+  align-items: end;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.size-section .section-heading .eyebrow,
+.size-section .section-heading h2,
+.size-section .section-heading p:not(.eyebrow) {
+  grid-column: 1;
+}
+
+.size-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.size-notes li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 1rem;
+  color: var(--muted);
+  text-align: left;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.95rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+thead th {
+  background: var(--teal);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface-soft);
+}
+
+tfoot td {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.media-section {
+  display: grid;
+  gap: 1.15rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.media-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  gap: 0.35rem 1.5rem;
+  align-items: end;
+  max-width: none;
+}
+
+.media-copy .eyebrow,
+.media-copy h2,
+.media-copy p:not(.eyebrow) {
+  grid-column: 1;
+}
+
+.look-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.look-notes li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
+}
+
+.feature-figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.feature-figure img,
+.feature-figure video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  background: var(--surface-soft);
+}
+
+.feature-figure figcaption {
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+}
+
+.order-section {
+  width: 100%;
+  margin: 0;
+  padding: 4rem max(1rem, calc((100% - 1180px) / 2));
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface-soft), #fff);
+}
+
+.order-section .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+  gap: 0.35rem 1.5rem;
+  align-items: end;
+  max-width: none;
+  margin-bottom: 1.5rem;
+}
+
+.order-section .section-heading .eyebrow,
+.order-section .section-heading h2,
+.order-section .section-heading p:not(.eyebrow) {
+  grid-column: 1;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.order-form {
+  display: grid;
+  gap: 1.15rem;
+  padding: 1.5rem;
+}
+
+.summary {
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  background: #12272b;
+  color: #fff;
+  box-shadow: none;
+  padding: 1.5rem;
+}
+
+.summary h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.choice-card small,
+.summary-footnote {
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+label,
+fieldset {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.order-form fieldset {
+  margin: 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.7rem 0.8rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  min-height: 0;
+}
+
+input[type="color"] {
+  padding: 0.25rem;
+}
+
+.field-half {
+  grid-column: span 6;
+}
+
+.field-third {
+  grid-column: span 4;
+}
+
+.field-main {
+  grid-column: span 6;
+}
+
+.field-small {
+  grid-column: span 3;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.order-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.option-group {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.option-group legend {
+  float: none;
+  display: block;
+  width: auto;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.choice-card {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0.9rem;
+}
+
+.choice-card:hover,
+.choice-card:focus-within {
+  border-color: var(--teal);
+  background: #eef9f7;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--teal);
+  background: #e5f5f2;
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.choice-card input {
+  margin: 0;
+}
+
+.choice-card span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.choice-card strong {
+  line-height: 1.2;
+}
+
+.choice-card small {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.comments-field {
+  margin-top: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  margin-top: 0.25rem;
+}
+
+.summary {
+  position: static;
+}
+
+.summary-header {
+  margin-bottom: 1rem;
+}
+
+.summary-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--mustard);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.summary ul {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 0.65rem;
+}
+
+.summary .summary-item {
+  display: none;
+}
+
+.summary-product {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.summary-detail {
+  display: grid;
+  gap: 0.1rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.summary-size::before {
+  content: "Talla: ";
+}
+
+.summary-color::before {
+  content: "Color: ";
+}
+
+.summary-size::after,
+.summary-color::after {
+  content: "por elegir";
+}
+
+.summary-discount {
+  display: none;
+  color: #b9f3df;
+}
+
+.summary-discount-blusa-lino,
+.summary-discount-falda-denim {
+  display: inline;
+}
+
+#cart-playera:checked ~ main .summary-playera,
+#cart-chamarra:checked ~ main .summary-chamarra,
+#cart-jeans:checked ~ main .summary-jeans,
+#cart-vestido:checked ~ main .summary-vestido,
+#cart-sudadera:checked ~ main .summary-sudadera,
+#cart-tenis:checked ~ main .summary-tenis,
+#cart-blusa-lino:checked ~ main .summary-blusa-lino,
+#cart-blusa-oliva:checked ~ main .summary-blusa-oliva,
+#cart-jeans-wide:checked ~ main .summary-jeans-wide,
+#cart-falda-denim:checked ~ main .summary-falda-denim,
+#cart-abrigo-puffer:checked ~ main .summary-abrigo-puffer,
+#cart-vestido-midi:checked ~ main .summary-vestido-midi,
+#cart-vestido-noche:checked ~ main .summary-vestido-noche,
+#cart-bolso-mini:checked ~ main .summary-bolso-mini,
+#cart-gafas-sol:checked ~ main .summary-gafas-sol {
+  display: flex;
+}
+
+#cart-playera:checked ~ main .empty-cart,
+#cart-chamarra:checked ~ main .empty-cart,
+#cart-jeans:checked ~ main .empty-cart,
+#cart-vestido:checked ~ main .empty-cart,
+#cart-sudadera:checked ~ main .empty-cart,
+#cart-tenis:checked ~ main .empty-cart,
+#cart-blusa-lino:checked ~ main .empty-cart,
+#cart-blusa-oliva:checked ~ main .empty-cart,
+#cart-jeans-wide:checked ~ main .empty-cart,
+#cart-falda-denim:checked ~ main .empty-cart,
+#cart-abrigo-puffer:checked ~ main .empty-cart,
+#cart-vestido-midi:checked ~ main .empty-cart,
+#cart-vestido-noche:checked ~ main .empty-cart,
+#cart-bolso-mini:checked ~ main .empty-cart,
+#cart-gafas-sol:checked ~ main .empty-cart {
+  display: none;
+}
+
+.empty-cart {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  color: #fff;
+  font-weight: 900;
+}
+
+.subtotal-row {
+  margin-top: 1.2rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+}
+
+.discount-row {
+  color: #b9f3df;
+  font-size: 0.9rem;
+}
+
+.final-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  font-size: 1.08rem;
+}
+
+.cart-total::before {
+  content: "$" counter(cart-total) " MXN";
+}
+
+.discount-total::before {
+  content: "-$" counter(cart-discount) " MXN";
+}
+
+.final-total::before {
+  content: "$" counter(cart-final) " MXN";
+}
+
+body:has(select[name="blusa-essential-talla"] option:nth-child(2):checked) .summary-size-playera::after { content: "XS"; }
+body:has(select[name="blusa-essential-talla"] option:nth-child(3):checked) .summary-size-playera::after { content: "S"; }
+body:has(select[name="blusa-essential-talla"] option:nth-child(4):checked) .summary-size-playera::after { content: "M"; }
+body:has(select[name="blusa-essential-talla"] option:nth-child(5):checked) .summary-size-playera::after { content: "L"; }
+body:has(select[name="blusa-essential-color"] option:nth-child(2):checked) .summary-color-playera::after { content: "Blanco"; }
+body:has(select[name="blusa-essential-color"] option:nth-child(3):checked) .summary-color-playera::after { content: "Negro"; }
+body:has(select[name="blusa-essential-color"] option:nth-child(4):checked) .summary-color-playera::after { content: "Verde"; }
+body:has(select[name="chamarra-weekend-talla"] option:nth-child(2):checked) .summary-size-chamarra::after { content: "S"; }
+body:has(select[name="chamarra-weekend-talla"] option:nth-child(3):checked) .summary-size-chamarra::after { content: "M"; }
+body:has(select[name="chamarra-weekend-talla"] option:nth-child(4):checked) .summary-size-chamarra::after { content: "L"; }
+body:has(select[name="chamarra-weekend-talla"] option:nth-child(5):checked) .summary-size-chamarra::after { content: "XL"; }
+body:has(select[name="chamarra-weekend-color"] option:nth-child(2):checked) .summary-color-chamarra::after { content: "Negro"; }
+body:has(select[name="chamarra-weekend-color"] option:nth-child(3):checked) .summary-color-chamarra::after { content: "Azul marino"; }
+body:has(select[name="chamarra-weekend-color"] option:nth-child(4):checked) .summary-color-chamarra::after { content: "Oliva"; }
+body:has(select[name="jeans-mom-fit-talla"] option:nth-child(2):checked) .summary-size-jeans::after { content: "26"; }
+body:has(select[name="jeans-mom-fit-talla"] option:nth-child(3):checked) .summary-size-jeans::after { content: "28"; }
+body:has(select[name="jeans-mom-fit-talla"] option:nth-child(4):checked) .summary-size-jeans::after { content: "30"; }
+body:has(select[name="jeans-mom-fit-talla"] option:nth-child(5):checked) .summary-size-jeans::after { content: "32"; }
+body:has(select[name="jeans-mom-fit-color"] option:nth-child(2):checked) .summary-color-jeans::after { content: "Azul claro"; }
+body:has(select[name="jeans-mom-fit-color"] option:nth-child(3):checked) .summary-color-jeans::after { content: "Azul medio"; }
+body:has(select[name="jeans-mom-fit-color"] option:nth-child(4):checked) .summary-color-jeans::after { content: "Negro"; }
+body:has(select[name="vestido-sol-talla"] option:nth-child(2):checked) .summary-size-vestido::after { content: "XS"; }
+body:has(select[name="vestido-sol-talla"] option:nth-child(3):checked) .summary-size-vestido::after { content: "S"; }
+body:has(select[name="vestido-sol-talla"] option:nth-child(4):checked) .summary-size-vestido::after { content: "M"; }
+body:has(select[name="vestido-sol-talla"] option:nth-child(5):checked) .summary-size-vestido::after { content: "L"; }
+body:has(select[name="vestido-sol-color"] option:nth-child(2):checked) .summary-color-vestido::after { content: "Blanco"; }
+body:has(select[name="vestido-sol-color"] option:nth-child(3):checked) .summary-color-vestido::after { content: "Coral"; }
+body:has(select[name="vestido-sol-color"] option:nth-child(4):checked) .summary-color-vestido::after { content: "Mostaza"; }
+body:has(select[name="sudadera-nube-talla"] option:nth-child(2):checked) .summary-size-sudadera::after { content: "S"; }
+body:has(select[name="sudadera-nube-talla"] option:nth-child(3):checked) .summary-size-sudadera::after { content: "M"; }
+body:has(select[name="sudadera-nube-talla"] option:nth-child(4):checked) .summary-size-sudadera::after { content: "L"; }
+body:has(select[name="sudadera-nube-talla"] option:nth-child(5):checked) .summary-size-sudadera::after { content: "XL"; }
+body:has(select[name="sudadera-nube-color"] option:nth-child(2):checked) .summary-color-sudadera::after { content: "Gris"; }
+body:has(select[name="sudadera-nube-color"] option:nth-child(3):checked) .summary-color-sudadera::after { content: "Beige"; }
+body:has(select[name="sudadera-nube-color"] option:nth-child(4):checked) .summary-color-sudadera::after { content: "Verde"; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(2):checked) .summary-size-tenis::after { content: "23"; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(3):checked) .summary-size-tenis::after { content: "24"; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(4):checked) .summary-size-tenis::after { content: "25"; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(5):checked) .summary-size-tenis::after { content: "26"; }
+body:has(select[name="tenis-ruta-color"] option:nth-child(2):checked) .summary-color-tenis::after { content: "Naranja"; }
+body:has(select[name="tenis-ruta-color"] option:nth-child(3):checked) .summary-color-tenis::after { content: "Blanco"; }
+body:has(select[name="tenis-ruta-color"] option:nth-child(4):checked) .summary-color-tenis::after { content: "Azul"; }
+body:has(select[name="blusa-lino-talla"] option:nth-child(2):checked) .summary-size-blusa-lino::after { content: "XS"; }
+body:has(select[name="blusa-lino-talla"] option:nth-child(3):checked) .summary-size-blusa-lino::after { content: "S"; }
+body:has(select[name="blusa-lino-talla"] option:nth-child(4):checked) .summary-size-blusa-lino::after { content: "M"; }
+body:has(select[name="blusa-lino-talla"] option:nth-child(5):checked) .summary-size-blusa-lino::after { content: "L"; }
+body:has(select[name="blusa-lino-color"] option:nth-child(2):checked) .summary-color-blusa-lino::after { content: "Blanco"; }
+body:has(select[name="blusa-lino-color"] option:nth-child(3):checked) .summary-color-blusa-lino::after { content: "Beige"; }
+body:has(select[name="blusa-lino-color"] option:nth-child(4):checked) .summary-color-blusa-lino::after { content: "Rosa claro"; }
+body:has(select[name="blusa-oliva-talla"] option:nth-child(2):checked) .summary-size-blusa-oliva::after { content: "S"; }
+body:has(select[name="blusa-oliva-talla"] option:nth-child(3):checked) .summary-size-blusa-oliva::after { content: "M"; }
+body:has(select[name="blusa-oliva-talla"] option:nth-child(4):checked) .summary-size-blusa-oliva::after { content: "L"; }
+body:has(select[name="blusa-oliva-talla"] option:nth-child(5):checked) .summary-size-blusa-oliva::after { content: "XL"; }
+body:has(select[name="blusa-oliva-color"] option:nth-child(2):checked) .summary-color-blusa-oliva::after { content: "Oliva"; }
+body:has(select[name="blusa-oliva-color"] option:nth-child(3):checked) .summary-color-blusa-oliva::after { content: "Crema"; }
+body:has(select[name="blusa-oliva-color"] option:nth-child(4):checked) .summary-color-blusa-oliva::after { content: "Negro"; }
+body:has(select[name="jeans-wide-leg-talla"] option:nth-child(2):checked) .summary-size-jeans-wide::after { content: "26"; }
+body:has(select[name="jeans-wide-leg-talla"] option:nth-child(3):checked) .summary-size-jeans-wide::after { content: "28"; }
+body:has(select[name="jeans-wide-leg-talla"] option:nth-child(4):checked) .summary-size-jeans-wide::after { content: "30"; }
+body:has(select[name="jeans-wide-leg-talla"] option:nth-child(5):checked) .summary-size-jeans-wide::after { content: "32"; }
+body:has(select[name="jeans-wide-leg-color"] option:nth-child(2):checked) .summary-color-jeans-wide::after { content: "Azul claro"; }
+body:has(select[name="jeans-wide-leg-color"] option:nth-child(3):checked) .summary-color-jeans-wide::after { content: "Azul oscuro"; }
+body:has(select[name="jeans-wide-leg-color"] option:nth-child(4):checked) .summary-color-jeans-wide::after { content: "Negro"; }
+body:has(select[name="falda-denim-talla"] option:nth-child(2):checked) .summary-size-falda-denim::after { content: "XS"; }
+body:has(select[name="falda-denim-talla"] option:nth-child(3):checked) .summary-size-falda-denim::after { content: "S"; }
+body:has(select[name="falda-denim-talla"] option:nth-child(4):checked) .summary-size-falda-denim::after { content: "M"; }
+body:has(select[name="falda-denim-talla"] option:nth-child(5):checked) .summary-size-falda-denim::after { content: "L"; }
+body:has(select[name="falda-denim-color"] option:nth-child(2):checked) .summary-color-falda-denim::after { content: "Azul medio"; }
+body:has(select[name="falda-denim-color"] option:nth-child(3):checked) .summary-color-falda-denim::after { content: "Azul oscuro"; }
+body:has(select[name="falda-denim-color"] option:nth-child(4):checked) .summary-color-falda-denim::after { content: "Negro"; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(2):checked) .summary-size-abrigo-puffer::after { content: "S"; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(3):checked) .summary-size-abrigo-puffer::after { content: "M"; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(4):checked) .summary-size-abrigo-puffer::after { content: "L"; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(5):checked) .summary-size-abrigo-puffer::after { content: "XL"; }
+body:has(select[name="puffer-urbano-color"] option:nth-child(2):checked) .summary-color-abrigo-puffer::after { content: "Negro"; }
+body:has(select[name="puffer-urbano-color"] option:nth-child(3):checked) .summary-color-abrigo-puffer::after { content: "Beige"; }
+body:has(select[name="puffer-urbano-color"] option:nth-child(4):checked) .summary-color-abrigo-puffer::after { content: "Verde"; }
+body:has(select[name="vestido-midi-talla"] option:nth-child(2):checked) .summary-size-vestido-midi::after { content: "XS"; }
+body:has(select[name="vestido-midi-talla"] option:nth-child(3):checked) .summary-size-vestido-midi::after { content: "S"; }
+body:has(select[name="vestido-midi-talla"] option:nth-child(4):checked) .summary-size-vestido-midi::after { content: "M"; }
+body:has(select[name="vestido-midi-talla"] option:nth-child(5):checked) .summary-size-vestido-midi::after { content: "L"; }
+body:has(select[name="vestido-midi-color"] option:nth-child(2):checked) .summary-color-vestido-midi::after { content: "Verde"; }
+body:has(select[name="vestido-midi-color"] option:nth-child(3):checked) .summary-color-vestido-midi::after { content: "Azul"; }
+body:has(select[name="vestido-midi-color"] option:nth-child(4):checked) .summary-color-vestido-midi::after { content: "Negro"; }
+body:has(select[name="vestido-noche-talla"] option:nth-child(2):checked) .summary-size-vestido-noche::after { content: "XS"; }
+body:has(select[name="vestido-noche-talla"] option:nth-child(3):checked) .summary-size-vestido-noche::after { content: "S"; }
+body:has(select[name="vestido-noche-talla"] option:nth-child(4):checked) .summary-size-vestido-noche::after { content: "M"; }
+body:has(select[name="vestido-noche-talla"] option:nth-child(5):checked) .summary-size-vestido-noche::after { content: "L"; }
+body:has(select[name="vestido-noche-color"] option:nth-child(2):checked) .summary-color-vestido-noche::after { content: "Negro"; }
+body:has(select[name="vestido-noche-color"] option:nth-child(3):checked) .summary-color-vestido-noche::after { content: "Vino"; }
+body:has(select[name="vestido-noche-color"] option:nth-child(4):checked) .summary-color-vestido-noche::after { content: "Azul marino"; }
+body:has(select[name="bolso-mini-talla"] option:nth-child(2):checked) .summary-size-bolso-mini::after { content: "Única"; }
+body:has(select[name="bolso-mini-color"] option:nth-child(2):checked) .summary-color-bolso-mini::after { content: "Negro"; }
+body:has(select[name="bolso-mini-color"] option:nth-child(3):checked) .summary-color-bolso-mini::after { content: "Beige"; }
+body:has(select[name="bolso-mini-color"] option:nth-child(4):checked) .summary-color-bolso-mini::after { content: "Café"; }
+body:has(select[name="gafas-sol-talla"] option:nth-child(2):checked) .summary-size-gafas-sol::after { content: "Única"; }
+body:has(select[name="gafas-sol-color"] option:nth-child(2):checked) .summary-color-gafas-sol::after { content: "Negro"; }
+body:has(select[name="gafas-sol-color"] option:nth-child(3):checked) .summary-color-gafas-sol::after { content: "Café"; }
+body:has(select[name="gafas-sol-color"] option:nth-child(4):checked) .summary-color-gafas-sol::after { content: "Carey"; }
+
+body:has(select[name="sudadera-nube-color"] option:nth-child(4):checked) .summary-discount-sudadera { display: inline; }
+body:has(select[name="sudadera-nube-color"] option:nth-child(4):checked) .summary-discount-sudadera::after { content: "Promo color Verde: -$35 MXN"; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(5):checked) .summary-discount-tenis { display: inline; }
+body:has(select[name="tenis-ruta-talla"] option:nth-child(5):checked) .summary-discount-tenis::after { content: "Promo talla 26: -$50 MXN"; }
+body:has(select[name="jeans-wide-leg-color"] option:nth-child(4):checked) .summary-discount-jeans-wide { display: inline; }
+body:has(select[name="jeans-wide-leg-color"] option:nth-child(4):checked) .summary-discount-jeans-wide::after { content: "Promo color Negro: -$40 MXN"; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(5):checked) .summary-discount-abrigo-puffer { display: inline; }
+body:has(select[name="puffer-urbano-talla"] option:nth-child(5):checked) .summary-discount-abrigo-puffer::after { content: "Promo talla XL: -$60 MXN"; }
+body:has(select[name="vestido-noche-color"] option:nth-child(3):checked) .summary-discount-vestido-noche { display: inline; }
+body:has(select[name="vestido-noche-color"] option:nth-child(3):checked) .summary-discount-vestido-noche::after { content: "Promo color Vino: -$80 MXN"; }
+body:has(select[name="bolso-mini-color"] option:nth-child(4):checked) .summary-discount-bolso-mini { display: inline; }
+body:has(select[name="bolso-mini-color"] option:nth-child(4):checked) .summary-discount-bolso-mini::after { content: "Promo color Café: -$35 MXN"; }
+
+.summary-footnote {
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.summary .button-muted {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.summary .button-muted:hover,
+.summary .button-muted:focus {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem max(1rem, calc((100% - 1180px) / 2));
+  background: var(--ink);
+  color: #fff;
+}
+
+.site-footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: var(--mustard);
+}
+
+@media (max-width: 980px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split,
+  .media-section,
+  .order-layout,
+  .style-band {
+    grid-template-columns: 1fr;
+  }
+
+  .order-section .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .order-section .section-heading .eyebrow,
+  .order-section .section-heading h2,
+  .order-section .section-heading p:not(.eyebrow) {
+    grid-column: 1;
+  }
+
+  .summary {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .media-copy {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .size-section .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .size-section .section-heading .eyebrow,
+  .size-section .section-heading h2,
+  .size-section .section-heading p:not(.eyebrow),
+  .size-notes {
+    grid-column: 1;
+  }
+
+  .size-notes {
+    grid-row: auto;
+    justify-content: flex-start;
+    margin-top: 0.85rem;
+  }
+
+  .media-copy .eyebrow,
+  .media-copy h2,
+  .media-copy p:not(.eyebrow),
+  .look-notes {
+    grid-column: 1;
+  }
+
+  .look-notes {
+    grid-row: auto;
+    justify-content: flex-start;
+    margin-top: 0.85rem;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    position: relative;
+    width: min(1180px, calc(100% - 1rem));
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .brand span:last-child {
+    max-width: 110px;
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .cart-link {
+    display: none;
+  }
+
+  .nav-list {
+    position: static;
+    order: 3;
+    width: 100%;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 0.15rem;
+  }
+
+  #menu-control:checked ~ .site-header .nav-list {
+    display: flex;
+  }
+
+  .nav-list a {
+    min-height: 36px;
+    padding: 0.45rem 0.65rem;
+    background: var(--surface-soft);
+    white-space: nowrap;
+  }
+
+  .hero {
+    height: 520px;
+    min-height: 420px;
+  }
+
+  .hero::after {
+    background: linear-gradient(180deg, rgba(7, 18, 20, 0.78), rgba(7, 18, 20, 0.52));
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+
+  .benefits ul,
+  .product-grid,
+  .form-grid,
+  .choice-grid,
+  .product-choice {
+    grid-template-columns: 1fr;
+  }
+
+  .field-half,
+  .field-third,
+  .field-main,
+  .field-small,
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .order-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .order-form {
+    padding: 1rem;
+  }
+
+  .order-options {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2,
+  .style-band h2,
+  .media-copy h2 {
+    font-size: 1.8rem;
+  }
+
+  .color-board {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .hero {
+    height: 500px;
+  }
+
+  .hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .product-footer,
+  .summary li,
+  .total-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

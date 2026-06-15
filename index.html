@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Brisa Urbana, tienda ficticia de ropa casual con catálogo, tallas, multimedia y formulario de pedido."
+    >
+    <title>Brisa Urbana | Ropa casual</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+    <input class="state-control" type="checkbox" id="menu-control" aria-hidden="true">
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-playera"
+      name="prendas"
+      value="Blusa Essential - $349 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-chamarra"
+      name="prendas"
+      value="Chamarra Weekend - $899 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-jeans"
+      name="prendas"
+      value="Jeans Mom Fit - $699 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-vestido"
+      name="prendas"
+      value="Vestido Sol - $749 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-sudadera"
+      name="prendas"
+      value="Sudadera Nube - $579 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-tenis"
+      name="prendas"
+      value="Tenis Ruta - $829 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-blusa-lino"
+      name="prendas"
+      value="Blusa Lino - $429 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-blusa-oliva"
+      name="prendas"
+      value="Blusa Oliva - $459 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-jeans-wide"
+      name="prendas"
+      value="Jeans Wide Leg - $729 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-falda-denim"
+      name="prendas"
+      value="Falda Denim - $649 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-abrigo-puffer"
+      name="prendas"
+      value="Puffer Urbano - $1099 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-vestido-midi"
+      name="prendas"
+      value="Vestido Midi - $799 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-vestido-noche"
+      name="prendas"
+      value="Vestido Noche - $949 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-bolso-mini"
+      name="prendas"
+      value="Bolso Mini - $699 MXN"
+      form="orderForm"
+    >
+    <input
+      class="state-control cart-state"
+      type="checkbox"
+      id="cart-gafas-sol"
+      name="prendas"
+      value="Gafas Sol - $299 MXN"
+      form="orderForm"
+    >
+    <input class="state-control order-state" type="checkbox" id="order-playera" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-chamarra" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-jeans" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-vestido" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-sudadera" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-tenis" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-blusa-lino" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-blusa-oliva" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-jeans-wide" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-falda-denim" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-abrigo-puffer" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-vestido-midi" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-vestido-noche" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-bolso-mini" aria-hidden="true" form="orderForm">
+    <input class="state-control order-state" type="checkbox" id="order-gafas-sol" aria-hidden="true" form="orderForm">
+    <header class="site-header">
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio de Brisa Urbana">
+          <span class="brand-mark">BU</span>
+          <span>Brisa Urbana</span>
+        </a>
+
+        <label class="menu-toggle" for="menu-control" aria-controls="menu">
+          Menú
+        </label>
+
+        <ul class="nav-list" id="menu">
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#tallas">Tallas</a></li>
+          <li><a href="#looks">Looks</a></li>
+          <li><a href="#pedido">Pedido</a></li>
+        </ul>
+
+        <a class="cart-link" href="#pedido" aria-label="Ver resumen del pedido">
+          <span class="cart-count" aria-hidden="true"></span> prendas
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <div class="hero-media" role="img" aria-label="Exhibición de ropa casual en una boutique moderna"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Nueva temporada</p>
+          <h1 id="titulo-principal">Brisa Urbana</h1>
+          <p>
+            Prendas cómodas, combinables y listas para moverse contigo desde clase hasta una salida con amigos.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#catalogo">Ver catálogo</a>
+            <a class="button button-light" href="#pedido">Armar pedido</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Ventajas de la tienda">
+        <ul>
+          <li><strong>Envío local</strong><span>Entrega en 24 a 48 horas</span></li>
+          <li><strong>Cambios fáciles</strong><span>Hasta 15 días después de comprar</span></li>
+          <li><strong>Prendas base</strong><span>Colores neutros con acentos vivos</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="catalogo" aria-labelledby="catalogo-titulo">
+        <div class="section-heading">
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="catalogo-titulo">Prendas para todos los días</h2>
+          <p>Filtra por categoría y agrega al resumen las piezas que te interesan.</p>
+        </div>
+
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-todo" checked>
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-tops">
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-denim">
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-exterior">
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-vestidos">
+        <input class="state-control filter-state" type="radio" name="filtro" id="filter-accesorios">
+
+        <div class="filters" aria-label="Filtrar productos por categoría">
+          <label class="filter-button" for="filter-todo">Todo</label>
+          <label class="filter-button" for="filter-tops">Blusas</label>
+          <label class="filter-button" for="filter-denim">Denim</label>
+          <label class="filter-button" for="filter-exterior">Exterior</label>
+          <label class="filter-button" for="filter-vestidos">Vestidos</label>
+          <label class="filter-button" for="filter-accesorios">Accesorios</label>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card product-card-playera" data-category="tops">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+                alt="Mujer usando una blusa negra de manga ligera"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Blusas</p>
+              <h3>Blusa Essential</h3>
+              <p>Algodón suave, corte relajado y cuello redondo para combinar con todo.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="blusa-essential-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="blusa-essential-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Blanco</option>
+                    <option>Negro</option>
+                    <option>Verde</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$349 MXN</strong>
+                <label class="order-button" for="order-playera">Ordenar</label>
+                <label class="add-to-cart" for="cart-playera">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-chamarra" data-category="exterior">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80"
+                alt="Chamarra casual color oscuro sobre una superficie de madera"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Exterior</p>
+              <h3>Chamarra Weekend</h3>
+              <p>Ligera, con bolsillos frontales y acabado resistente para clima fresco.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li>XL</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="chamarra-weekend-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="chamarra-weekend-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Negro</option>
+                    <option>Azul marino</option>
+                    <option>Oliva</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$899 MXN</strong>
+                <label class="order-button" for="order-chamarra">Ordenar</label>
+                <label class="add-to-cart" for="cart-chamarra">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-jeans" data-category="denim">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80"
+                alt="Jeans doblados en tonos azul denim"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Denim</p>
+              <h3>Jeans Mom Fit</h3>
+              <p>Tiro alto, pierna recta y mezclilla flexible para uso diario.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>26</li>
+                <li>28</li>
+                <li>30</li>
+                <li>32</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="jeans-mom-fit-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>26</option>
+                    <option>28</option>
+                    <option>30</option>
+                    <option>32</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="jeans-mom-fit-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Azul claro</option>
+                    <option>Azul medio</option>
+                    <option>Negro</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$699 MXN</strong>
+                <label class="order-button" for="order-jeans">Ordenar</label>
+                <label class="add-to-cart" for="cart-jeans">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-vestido" data-category="vestidos">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80"
+                alt="Vestido claro en una sesión de moda al aire libre"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Vestidos</p>
+              <h3>Vestido Sol</h3>
+              <p>Tejido fresco, caída ligera y silueta cómoda para días cálidos.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="vestido-sol-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="vestido-sol-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Blanco</option>
+                    <option>Coral</option>
+                    <option>Mostaza</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$749 MXN</strong>
+                <label class="order-button" for="order-vestido">Ordenar</label>
+                <label class="add-to-cart" for="cart-vestido">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-sudadera" data-category="exterior">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=900&q=80"
+                alt="Sudadera de estilo urbano en color neutro"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Exterior</p>
+              <h3>Sudadera Nube</h3>
+              <p>Interior afelpado, capucha amplia y ajuste cómodo para capas.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li>XL</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="sudadera-nube-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="sudadera-nube-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Gris</option>
+                    <option>Beige</option>
+                    <option>Verde</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en color Verde: -$35 MXN</p>
+              <div class="product-footer">
+                <strong>$579 MXN</strong>
+                <label class="order-button" for="order-sudadera">Ordenar</label>
+                <label class="add-to-cart" for="cart-sudadera">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-tenis" data-category="accesorios">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+                alt="Tenis coloridos sobre fondo naranja"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Accesorios</p>
+              <h3>Tenis Ruta</h3>
+              <p>Suela ligera, interior acolchado y contraste de color para outfits casuales.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>23</li>
+                <li>24</li>
+                <li>25</li>
+                <li>26</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="tenis-ruta-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>23</option>
+                    <option>24</option>
+                    <option>25</option>
+                    <option>26</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="tenis-ruta-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Naranja</option>
+                    <option>Blanco</option>
+                    <option>Azul</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en talla 26: -$50 MXN</p>
+              <div class="product-footer">
+                <strong>$829 MXN</strong>
+                <label class="order-button" for="order-tenis">Ordenar</label>
+                <label class="add-to-cart" for="cart-tenis">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-blusa-lino" data-category="tops">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80"
+                alt="Blusas claras colgadas en una boutique"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Blusas</p>
+              <h3>Blusa Lino</h3>
+              <p>Textura fresca, detalle delicado al frente y caída ligera para clima cálido.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="blusa-lino-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="blusa-lino-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Blanco</option>
+                    <option>Beige</option>
+                    <option>Rosa claro</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo de prenda: -$40 MXN</p>
+              <div class="product-footer">
+                <strong>$429 MXN</strong>
+                <label class="order-button" for="order-blusa-lino">Ordenar</label>
+                <label class="add-to-cart" for="cart-blusa-lino">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-blusa-oliva" data-category="tops">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+                alt="Mujer usando una blusa clara de estilo casual"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Blusas</p>
+              <h3>Blusa Oliva</h3>
+              <p>Manga amplia, corte cómodo y acabado suave para looks casuales.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li>XL</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="blusa-oliva-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="blusa-oliva-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Oliva</option>
+                    <option>Crema</option>
+                    <option>Negro</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$459 MXN</strong>
+                <label class="order-button" for="order-blusa-oliva">Ordenar</label>
+                <label class="add-to-cart" for="cart-blusa-oliva">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-jeans-wide" data-category="denim">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80"
+                alt="Jeans azules de corte amplio en un outfit casual"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Denim</p>
+              <h3>Jeans Wide Leg</h3>
+              <p>Pierna amplia, tiro alto y mezclilla suave para movimiento diario.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>26</li>
+                <li>28</li>
+                <li>30</li>
+                <li>32</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="jeans-wide-leg-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>26</option>
+                    <option>28</option>
+                    <option>30</option>
+                    <option>32</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="jeans-wide-leg-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Azul claro</option>
+                    <option>Azul oscuro</option>
+                    <option>Negro</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en color Negro: -$40 MXN</p>
+              <div class="product-footer">
+                <strong>$729 MXN</strong>
+                <label class="order-button" for="order-jeans-wide">Ordenar</label>
+                <label class="add-to-cart" for="cart-jeans-wide">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-falda-denim" data-category="denim">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+                alt="Outfit con prenda denim y estilo urbano"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Denim</p>
+              <h3>Falda Denim</h3>
+              <p>Corte recto, acabado azul medio y largo cómodo para combinar con blusas.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="falda-denim-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="falda-denim-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Azul medio</option>
+                    <option>Azul oscuro</option>
+                    <option>Negro</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo de prenda: -$50 MXN</p>
+              <div class="product-footer">
+                <strong>$649 MXN</strong>
+                <label class="order-button" for="order-falda-denim">Ordenar</label>
+                <label class="add-to-cart" for="cart-falda-denim">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-abrigo-puffer" data-category="exterior">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=80"
+                alt="Chamarra puffer para clima fresco"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Exterior</p>
+              <h3>Puffer Urbano</h3>
+              <p>Acolchado ligero, cuello alto y ajuste práctico para días fríos.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li>XL</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="puffer-urbano-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="puffer-urbano-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Negro</option>
+                    <option>Beige</option>
+                    <option>Verde</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en talla XL: -$60 MXN</p>
+              <div class="product-footer">
+                <strong>$1099 MXN</strong>
+                <label class="order-button" for="order-abrigo-puffer">Ordenar</label>
+                <label class="add-to-cart" for="cart-abrigo-puffer">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-vestido-midi" data-category="vestidos">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=80"
+                alt="Vestido midi de estilo femenino"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Vestidos</p>
+              <h3>Vestido Midi</h3>
+              <p>Largo medio, ajuste relajado y silueta versátil para día o tarde.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="vestido-midi-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="vestido-midi-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Verde</option>
+                    <option>Azul</option>
+                    <option>Negro</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$799 MXN</strong>
+                <label class="order-button" for="order-vestido-midi">Ordenar</label>
+                <label class="add-to-cart" for="cart-vestido-midi">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-vestido-noche" data-category="vestidos">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"
+                alt="Vestido elegante para salida de noche"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Vestidos</p>
+              <h3>Vestido Noche</h3>
+              <p>Caída fluida, detalle elegante y tono fácil de combinar con accesorios.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="vestido-noche-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="vestido-noche-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Negro</option>
+                    <option>Vino</option>
+                    <option>Azul marino</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en color Vino: -$80 MXN</p>
+              <div class="product-footer">
+                <strong>$949 MXN</strong>
+                <label class="order-button" for="order-vestido-noche">Ordenar</label>
+                <label class="add-to-cart" for="cart-vestido-noche">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-bolso-mini" data-category="accesorios">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"
+                alt="Bolso pequeño de mano en color neutro"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Accesorios</p>
+              <h3>Bolso Mini</h3>
+              <p>Tamaño compacto, correa cómoda y espacio para lo esencial.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>Única</li>
+                <li>Negro</li>
+                <li>Beige</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="bolso-mini-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>Única</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="bolso-mini-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Negro</option>
+                    <option>Beige</option>
+                    <option>Café</option>
+                  </select>
+                </label>
+              </div>
+              <p class="discount-note">Promo en color Café: -$35 MXN</p>
+              <div class="product-footer">
+                <strong>$699 MXN</strong>
+                <label class="order-button" for="order-bolso-mini">Ordenar</label>
+                <label class="add-to-cart" for="cart-bolso-mini">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card product-card-gafas-sol" data-category="accesorios">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80"
+                alt="Gafas de sol con armazón moderno"
+                loading="lazy"
+              >
+            </figure>
+            <div class="product-info">
+              <p class="product-meta">Accesorios</p>
+              <h3>Gafas Sol</h3>
+              <p>Armazón ligero, diseño moderno y protección para looks de día.</p>
+              <ul class="size-list" aria-label="Tallas disponibles">
+                <li>Única</li>
+                <li>Café</li>
+                <li>Negro</li>
+              </ul>
+              <div class="product-choice">
+                <label>
+                  Talla
+                  <select name="gafas-sol-talla" form="orderForm">
+                    <option value="">Elige talla</option>
+                    <option>Única</option>
+                  </select>
+                </label>
+                <label>
+                  Color
+                  <select name="gafas-sol-color" form="orderForm">
+                    <option value="">Elige color</option>
+                    <option>Negro</option>
+                    <option>Café</option>
+                    <option>Carey</option>
+                  </select>
+                </label>
+              </div>
+              <div class="product-footer">
+                <strong>$299 MXN</strong>
+                <label class="order-button" for="order-gafas-sol">Ordenar</label>
+                <label class="add-to-cart" for="cart-gafas-sol">
+                  <span class="add-label-text">Agregar</span>
+                  <span class="added-label-text">Agregado</span>
+                </label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="style-band" aria-labelledby="combinaciones-titulo">
+        <div>
+          <p class="eyebrow">Ideas rápidas</p>
+          <h2 id="combinaciones-titulo">Arma un outfit en tres pasos</h2>
+          <ol class="steps">
+            <li>Elige una prenda base: blusa, vestido o sudadera.</li>
+            <li>Agrega una capa: chamarra ligera o denim.</li>
+            <li>Cierra con un acento: tenis de color o accesorio neutro.</li>
+          </ol>
+        </div>
+        <aside class="color-board" aria-label="Paleta de temporada">
+          <span style="--swatch:#0f766e">Verde</span>
+          <span style="--swatch:#ef6351">Coral</span>
+          <span style="--swatch:#f2b84b">Mostaza</span>
+          <span style="--swatch:#315cfd">Azul</span>
+        </aside>
+      </section>
+
+      <section class="section size-section" id="tallas" aria-labelledby="tallas-titulo">
+        <div class="section-heading">
+          <p class="eyebrow">Guía</p>
+          <h2 id="tallas-titulo">Tallas principales</h2>
+          <p>Usa las medidas como referencia antes de elegir tus prendas.</p>
+          <ul class="size-notes" aria-label="Notas de tallas">
+            <li>Medidas en cm</li>
+            <li>Corte aproximado</li>
+            <li>Revisa jeans y tenis</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Medidas aproximadas en centímetros
+            </caption>
+            <colgroup>
+              <col>
+              <col span="3">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Talla</th>
+                <th scope="col">Pecho</th>
+                <th scope="col">Cintura</th>
+                <th scope="col">Cadera</th>
+                <th scope="col">Recomendación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">XS</th>
+                <td>78-84</td>
+                <td>60-66</td>
+                <td>86-92</td>
+                <td>Ajuste ceñido</td>
+              </tr>
+              <tr>
+                <th scope="row">S</th>
+                <td>84-90</td>
+                <td>66-72</td>
+                <td>92-98</td>
+                <td>Corte regular</td>
+              </tr>
+              <tr>
+                <th scope="row">M</th>
+                <td>90-98</td>
+                <td>72-80</td>
+                <td>98-106</td>
+                <td>Uso diario</td>
+              </tr>
+              <tr>
+                <th scope="row">L</th>
+                <td>98-106</td>
+                <td>80-88</td>
+                <td>106-114</td>
+                <td>Más holgura</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Para jeans y tenis consulta también la talla numérica de cada producto.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="section media-section" id="looks" aria-labelledby="looks-titulo">
+        <div class="media-copy">
+          <p class="eyebrow">Looks</p>
+          <h2 id="looks-titulo">Ambiente de temporada</h2>
+          <p>
+            Un vistazo visual para acompañar la selección de prendas y darle vida al escaparate digital.
+          </p>
+          <ul class="look-notes" aria-label="Detalles del look">
+            <li>Capas ligeras</li>
+            <li>Denim diario</li>
+            <li>Acentos de color</li>
+          </ul>
+        </div>
+
+        <figure class="feature-figure">
+          <video controls preload="metadata" poster="assets/hero-fashion.png">
+            <source
+              src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+              type="video/mp4"
+            >
+            Tu navegador no puede reproducir este video.
+          </video>
+          <figcaption>Video de inspiración visual para la temporada.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section order-section" id="pedido" aria-labelledby="pedido-titulo">
+        <div class="section-heading">
+          <p class="eyebrow">Pedido</p>
+          <h2 id="pedido-titulo">Solicita tus prendas</h2>
+          <p>Completa tus datos y revisa el resumen antes de enviar.</p>
+        </div>
+
+        <div class="order-layout">
+          <form
+            class="order-form"
+            id="orderForm"
+            action="mailto:pedidos@brisaurbana.example"
+            method="post"
+            enctype="text/plain"
+          >
+            <input
+              type="hidden"
+              name="promociones-disponibles"
+              value="Blusa Lino -$40; Falda Denim -$50; Sudadera Nube color Verde -$35; Tenis Ruta talla 26 -$50; Jeans Wide Leg color Negro -$40; Puffer Urbano talla XL -$60; Vestido Noche color Vino -$80; Bolso Mini color Café -$35"
+            >
+            <div class="form-grid">
+              <label class="field-half">
+                Nombre completo
+                <input type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+              </label>
+              <label class="field-half">
+                Correo
+                <input type="email" name="correo" autocomplete="email" required placeholder="correo@ejemplo.com">
+              </label>
+              <label class="field-half">
+                Teléfono
+                <input type="tel" name="telefono" autocomplete="tel" placeholder="844 000 0000">
+              </label>
+              <label class="field-half">
+                Ciudad
+                <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Tu ciudad">
+              </label>
+              <label class="field-main">
+                Calle y número
+                <input type="text" name="calle" autocomplete="street-address" required placeholder="Calle, número exterior e interior">
+              </label>
+              <label class="field-small">
+                Colonia
+                <input type="text" name="colonia" required placeholder="Colonia">
+              </label>
+              <label class="field-small">
+                Código postal
+                <input type="text" name="codigo-postal" autocomplete="postal-code" required inputmode="numeric" pattern="[0-9]{5}" placeholder="00000">
+              </label>
+              <label class="field-full">
+                Referencia de entrega
+                <input type="text" name="referencia" placeholder="Entre calles, color de fachada o punto cercano">
+              </label>
+            </div>
+
+            <div class="order-options">
+              <fieldset class="option-group">
+                <legend>Entrega</legend>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="radio" name="entrega" value="domicilio" checked>
+                    <span>
+                      <strong>A domicilio</strong>
+                      <small>Entrega local de 24 a 48 horas</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="entrega" value="tienda">
+                    <span>
+                      <strong>Recoger en tienda</strong>
+                      <small>Pasa cuando tu pedido esté listo</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="option-group">
+                <legend>Extras</legend>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="checkbox" name="extra" value="envoltura">
+                    <span>
+                      <strong>Envoltura</strong>
+                      <small>Lista para regalo</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="extra" value="avisos">
+                    <span>
+                      <strong>Novedades</strong>
+                      <small>Avisos de nuevas colecciones</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <label class="field-full comments-field">
+              Notas del pedido
+              <textarea name="comentarios" rows="3" placeholder="Horario preferido, referencia extra o indicaciones para la entrega"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Enviar solicitud</button>
+              <button class="button button-muted" type="reset">Limpiar</button>
+            </div>
+          </form>
+
+          <aside class="summary" aria-labelledby="resumen-titulo">
+            <div class="summary-header">
+              <p class="summary-kicker">Resumen</p>
+              <h3 id="resumen-titulo">Tu pedido</h3>
+            </div>
+            <ul id="cartItems">
+              <li class="summary-item summary-playera">
+                <span class="summary-product">
+                  Blusa Essential
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-playera"></span>
+                    <span class="summary-color summary-color-playera"></span>
+                  </small>
+                </span>
+                <strong>$349 MXN</strong>
+              </li>
+              <li class="summary-item summary-chamarra">
+                <span class="summary-product">
+                  Chamarra Weekend
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-chamarra"></span>
+                    <span class="summary-color summary-color-chamarra"></span>
+                  </small>
+                </span>
+                <strong>$899 MXN</strong>
+              </li>
+              <li class="summary-item summary-jeans">
+                <span class="summary-product">
+                  Jeans Mom Fit
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-jeans"></span>
+                    <span class="summary-color summary-color-jeans"></span>
+                  </small>
+                </span>
+                <strong>$699 MXN</strong>
+              </li>
+              <li class="summary-item summary-vestido">
+                <span class="summary-product">
+                  Vestido Sol
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-vestido"></span>
+                    <span class="summary-color summary-color-vestido"></span>
+                  </small>
+                </span>
+                <strong>$749 MXN</strong>
+              </li>
+              <li class="summary-item summary-sudadera">
+                <span class="summary-product">
+                  Sudadera Nube
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-sudadera"></span>
+                    <span class="summary-color summary-color-sudadera"></span>
+                    <span class="summary-discount summary-discount-sudadera"></span>
+                  </small>
+                </span>
+                <strong>$579 MXN</strong>
+              </li>
+              <li class="summary-item summary-tenis">
+                <span class="summary-product">
+                  Tenis Ruta
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-tenis"></span>
+                    <span class="summary-color summary-color-tenis"></span>
+                    <span class="summary-discount summary-discount-tenis"></span>
+                  </small>
+                </span>
+                <strong>$829 MXN</strong>
+              </li>
+              <li class="summary-item summary-blusa-lino">
+                <span class="summary-product">
+                  Blusa Lino
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-blusa-lino"></span>
+                    <span class="summary-color summary-color-blusa-lino"></span>
+                    <span class="summary-discount summary-discount-blusa-lino">Promo de prenda: -$40 MXN</span>
+                  </small>
+                </span>
+                <strong>$429 MXN</strong>
+              </li>
+              <li class="summary-item summary-blusa-oliva">
+                <span class="summary-product">
+                  Blusa Oliva
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-blusa-oliva"></span>
+                    <span class="summary-color summary-color-blusa-oliva"></span>
+                  </small>
+                </span>
+                <strong>$459 MXN</strong>
+              </li>
+              <li class="summary-item summary-jeans-wide">
+                <span class="summary-product">
+                  Jeans Wide Leg
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-jeans-wide"></span>
+                    <span class="summary-color summary-color-jeans-wide"></span>
+                    <span class="summary-discount summary-discount-jeans-wide"></span>
+                  </small>
+                </span>
+                <strong>$729 MXN</strong>
+              </li>
+              <li class="summary-item summary-falda-denim">
+                <span class="summary-product">
+                  Falda Denim
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-falda-denim"></span>
+                    <span class="summary-color summary-color-falda-denim"></span>
+                    <span class="summary-discount summary-discount-falda-denim">Promo de prenda: -$50 MXN</span>
+                  </small>
+                </span>
+                <strong>$649 MXN</strong>
+              </li>
+              <li class="summary-item summary-abrigo-puffer">
+                <span class="summary-product">
+                  Puffer Urbano
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-abrigo-puffer"></span>
+                    <span class="summary-color summary-color-abrigo-puffer"></span>
+                    <span class="summary-discount summary-discount-abrigo-puffer"></span>
+                  </small>
+                </span>
+                <strong>$1099 MXN</strong>
+              </li>
+              <li class="summary-item summary-vestido-midi">
+                <span class="summary-product">
+                  Vestido Midi
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-vestido-midi"></span>
+                    <span class="summary-color summary-color-vestido-midi"></span>
+                  </small>
+                </span>
+                <strong>$799 MXN</strong>
+              </li>
+              <li class="summary-item summary-vestido-noche">
+                <span class="summary-product">
+                  Vestido Noche
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-vestido-noche"></span>
+                    <span class="summary-color summary-color-vestido-noche"></span>
+                    <span class="summary-discount summary-discount-vestido-noche"></span>
+                  </small>
+                </span>
+                <strong>$949 MXN</strong>
+              </li>
+              <li class="summary-item summary-bolso-mini">
+                <span class="summary-product">
+                  Bolso Mini
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-bolso-mini"></span>
+                    <span class="summary-color summary-color-bolso-mini"></span>
+                    <span class="summary-discount summary-discount-bolso-mini"></span>
+                  </small>
+                </span>
+                <strong>$699 MXN</strong>
+              </li>
+              <li class="summary-item summary-gafas-sol">
+                <span class="summary-product">
+                  Gafas Sol
+                  <small class="summary-detail">
+                    <span class="summary-size summary-size-gafas-sol"></span>
+                    <span class="summary-color summary-color-gafas-sol"></span>
+                  </small>
+                </span>
+                <strong>$299 MXN</strong>
+              </li>
+              <li class="empty-cart">Aún no hay prendas agregadas.</li>
+            </ul>
+            <p class="total-row subtotal-row">Subtotal <strong class="cart-total" aria-hidden="true"></strong></p>
+            <p class="total-row discount-row">Descuentos <strong class="discount-total" aria-hidden="true"></strong></p>
+            <p class="total-row final-row">Total final <strong class="final-total" aria-hidden="true"></strong></p>
+            <button class="button button-muted" type="reset" form="orderForm">Limpiar selección</button>
+            <p class="summary-footnote">El pedido incluye el repaso de talla, color, dirección y promociones aplicadas.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Brisa Urbana es una tienda ficticia creada para una práctica de HTML y CSS.</p>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="https://www.aulaclic.es/html/index.htm" target="_blank" rel="noreferrer">Referencia HTML</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
